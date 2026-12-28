@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": 2,
+  "topics": [
+    {
+      "id": "speed",
+      "title": "Speed Math",
+      "subtopics": [
+        {
+          "id": "squares",
+          "title": "Squares"
+        },
+        {
+          "id": "cubes",
+          "title": "Cubes"
+        },
+        {
+          "id": "fast-multiplication",
+          "title": "Fast Multiplication"
+        },
+        {
+          "id": "fraction-to-percent",
+          "title": "Fraction-to-Percent"
+        }
+      ]
+    },
+    {
+      "id": "percent",
+      "title": "Percentages",
+      "subtopics": [
+        {
+          "id": "percent-of-a-number",
+          "title": "Percent of a Number"
+        }
+      ]
+    },
+    {
+      "id": "profit",
+      "title": "Profit & Loss",
+      "subtopics": [
+        {
+          "id": "profit-margin",
+          "title": "Profit Margin"
+        }
+      ]
+    },
+    {
+      "id": "ratio",
+      "title": "Ratio & Proportion",
+      "subtopics": [
+        {
+          "id": "equivalent-ratios",
+          "title": "Equivalent Ratios"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "title": "Time & Work",
+      "subtopics": [
+        {
+          "id": "work-rates",
+          "title": "Work Rates"
+        }
+      ]
+    },
+    {
+      "id": "averages",
+      "title": "Averages",
+      "subtopics": [
+        {
+          "id": "arithmetic-mean",
+          "title": "Arithmetic Mean"
+        }
+      ]
+    },
+    {
+      "id": "motion",
+      "title": "Time/Speed/Distance",
+      "subtopics": [
+        {
+          "id": "constant-speed",
+          "title": "Constant Speed"
+        }
+      ]
+    }
+  ],
+  "tricks": [
+    {
+      "id": "speed-lesson",
+      "topicId": "speed",
+      "subtopicId": "squares",
+      "title": "Square 35 in two moves",
+      "steps": [
+        {
+          "type": "highlight",
+          "instruction": "Tap the 5. Its square gives you the last two digits.",
+          "tokens": [
+            "3",
+            "5",
+            "²"
+          ],
+          "indices": [
+            1
+          ]
+        },
+        {
+          "type": "tap_choice",
+          "instruction": "What is 5 × 5? Keep these two digits for the end.",
+          "choice": {
+            "options": [
+              "05",
+              "25",
+              "50"
+            ],
+            "correctIndex": 1
+          }
+        },
+        {
+          "type": "multiply",
+          "instruction": "Multiply 3 by the next number, 4. This gives you the first part.",
+          "left": 3,
+          "right": 4
+        },
+        {
+          "type": "combine",
+          "instruction": "Tap to put 12 before 25 and reveal the square.",
+          "pieces": [
+            "12",
+            "25"
+          ]
+        }
+      ],
+      "timedCheckQuestionId": "speed-check"
+    },
+    {
+      "id": "percent-lesson",
+      "topicId": "percent",
+      "subtopicId": "percent-of-a-number",
+      "title": "Take a quarter to find 25%",
+      "steps": [
+        {
+          "type": "highlight",
+          "instruction": "Tap the percent to turn it into a fraction.",
+          "tokens": [
+            "Find ",
+            "25%",
+            " of 80"
+          ],
+          "indices": [
+            1
+          ]
+        },
+        {
+          "type": "tap_choice",
+          "instruction": "25% means 25 out of 100. Divide both by 25. Which fraction do you get?",
+          "choice": {
+            "options": [
+              "1/2",
+              "1/4",
+              "1/5"
+            ],
+            "correctIndex": 1
+          }
+        },
+        {
+          "type": "combine",
+          "instruction": "A quarter means one of four equal parts. Tap to divide 80 by 4.",
+          "pieces": [
+            "80",
+            " ÷ 4",
+            " = 20"
+          ]
+        }
+      ],
+      "timedCheckQuestionId": "percent-check"
+    }
+  ],
+  "questions": [
+    {
+      "id": "speed-check",
+      "topicId": "speed",
+      "subtopicId": "squares",
+      "difficulty": "EASY",
+      "timeLimitSeconds": 30,
+      "prompt": "45²",
+      "payload": {
+        "type": "keypad",
+        "acceptedAnswers": [
+          "2025"
+        ],
+        "maxDigits": 5,
+        "allowDecimal": false,
+        "allowNegative": false
+      },
+      "solution": {
+        "shortcut": {
+          "estimatedSeconds": 8,
+          "steps": [
+            "4 × 5 = 20.",
+            "Append 25 to get 2025."
+          ]
+        },
+        "traditional": {
+          "estimatedSeconds": 45,
+          "steps": [
+            "45 × 40 = 1800.",
+            "45 × 5 = 225.",
+            "1800 + 225 = 2025."
+          ]
+        }
+      }
+    },
+    {
+      "id": "speed-digits",
+      "topicId": "speed",
+      "subtopicId": "squares",
+      "difficulty": "EASY",
+      "timeLimitSeconds": 30,
+      "prompt": "65²",
+      "payload": {
+        "type": "keypad",
+        "acceptedAnswers": [
+          "4225"
+        ],
+        "maxDigits": 5,
+        "allowDecimal": false,
+        "allowNegative": false
+      },
+      "solution": {
+        "shortcut": {
+          "estimatedSeconds": 8,
+          "steps": [
+            "6 × 7 = 42.",
+            "Append 25 to get 4225."
+          ]
+        },
+        "traditional": {
+          "estimatedSeconds": 45,
+          "steps": [
+            "65 × 60 = 3900.",
+            "65 × 5 = 325.",
+            "3900 + 325 = 4225."
+          ]
+        }
+      }
+    },
+    {
+      "id": "speed-pairs",
+      "topicId": "speed",
+      "subtopicId": "squares",
+      "difficulty": "EASY",
+      "timeLimitSeconds": 30,
+      "prompt": "Match each square.",
+      "payload": {
+        "type": "match_pair",
+        "pairs": [
+          {
+            "id": "0",
+            "left": "15²",
+            "right": "225"
+          },
+          {
+            "id": "1",
+            "left": "25²",
+            "right": "625"
+          },
+          {
+            "id": "2",
+            "left": "35²",
+            "right": "1225"
+          }
+        ]
+      },
+      "solution": {
+        "shortcut": {
+          "estimatedSeconds": 8,
+          "steps": [
+            "Multiply each tens digit by its successor: 2, 6, 12.",
+            "Append 25: 225, 625, 1225."
+          ]
+        },
+        "traditional": {
+          "estimatedSeconds": 45,
+          "steps": [
+            "15 × 15 = 150 + 75 = 225.",
+            "25 × 25 = 500 + 125 = 625.",
+            "35 × 35 = 1050 + 175 = 1225."
+          ]
+        }
+      }
+    },
+    {
+      "id": "speed-steps",
+      "topicId": "speed",
+      "subtopicId": "squares",
+      "difficulty": "MEDIUM",
+      "timeLimitSeconds": 30,
+      "prompt": "A square garden has 55 m sides. Find its area.",
+      "payload": {
+        "type": "step_builder",
+        "blanks": [
+          {
+            "prompt": "Leading product",
+            "choice": {
+              "options": [
+                "5 × 5",
+                "5 × 6"
+              ],
+              "correctIndex": 1
+            }
+          },
+          {
+            "prompt": "Suffix",
+            "choice": {
+              "options": [
+                "25",
+                "55"
+              ],
+              "correctIndex": 0
+            }
+          }
+        ]
+      },
+      "solution": {
+        "shortcut": {
+          "estimatedSeconds": 8,
+          "steps": [
+            "5 × 6 = 30.",
+            "Append 25 for 3025 m²."
+          ]
+        },
+        "traditional": {
+          "estimatedSeconds": 45,
+          "steps": [
+            "Area = 55 × 55.",
+            "2750 + 275 = 3025 m²."
+          ]
+        }
+      }
+    },
+    {
+      "id": "speed-duel",
+      "topicId": "speed",
+      "subtopicId": "fast-multiplication",
+      "difficulty": "EASY",
+      "timeLimitSeconds": 10,
+      "prompt": "Choose the larger value or equal.",
+      "payload": {
+        "type": "speed_duel",
+        "left": "19 × 21",
+        "right": "20 × 20",
+        "correct": "RIGHT"
+      },
+      "solution": {
+        "shortcut": {
+          "estimatedSeconds": 8,
+          "steps": [
+            "Use (20 − 1)(20 + 1) = 400 − 1.",
+            "399 < 400, so choose right."
+          ]
+        },
+        "traditional": {
+          "estimatedSeconds": 45,
+          "steps": [
+            "19 × 21 = 380 + 19 = 399.",
+            "20 × 20 = 400.",
+            "The right side is larger."
+          ]
+        }
+      }
+    },
+    {
+      "id": "percent-check",
+      "topicId": "percent",
+      "subtopicId": "percent-of-a-number",
+      "difficulty": "EASY",
+      "timeLimitSeconds": 30,
+      "prompt": "25% of 120",
+      "payload": {
+        "type": "keypad",
+        "acceptedAnswers": [
+          "30"
+        ],
+        "maxDigits": 5,
+        "allowDecimal": false,
+        "allowNegative": false
+      },
+      "solution": {
+        "shortcut": {
+          "estimatedSeconds": 8,
+          "steps": [
+            "25% is one quarter.",
+            "120 ÷ 4 = 30."
+          ]
+        },
+        "traditional": {
+          "estimatedSeconds": 45,
+          "steps": [
+            "25 × 120 = 3000.",
+            "3000 ÷ 100 = 30."
+          ]
+        }
+      }
+    },
+    {
+      "id": "percent-digits",
+      "topicId": "percent",
+      "subtopicId": "percent-of-a-number",
+      "difficulty": "EASY",
+      "timeLimitSeconds": 30,
+      "prompt": "12.5% of 64",
+      "payload": {
+        "type": "keypad",
+        "acceptedAnswers": [
+          "8"
+        ],
+        "maxDigits": 5,
+        "allowDecimal": false,
+        "allowNegative": false
+      },
+      "solution": {
+        "shortcut": {
+          "estimatedSeconds": 8,
+          "steps": [
+            "12.5% is one eighth.",
+            "64 ÷ 8 = 8."
+          ]
+        },
+        "traditional": {
+          "estimatedSeconds": 45,
+          "steps": [
+            "12.5 × 64 = 800.",
+            "800 ÷ 100 = 8."
+          ]
+        }
+      }
+    },
+    {
+      "id": "percent-pairs",
+      "topicId": "percent",
+      "subtopicId": "percent-of-a-number",
+      "difficulty": "EASY",
+      "timeLimitSeconds": 30,
+      "prompt": "Match equivalent values.",
+      "payload": {
+        "type": "match_pair",
+        "pairs": [
+          {
+            "id": "0",
+            "left": "12.5%",
+            "right": "1/8"
+          },
+          {
+            "id": "1",
+            "left": "25%",
+            "right": "1/4"
+          },
+          {
+            "id": "2",
+            "left": "50%",
+            "right": "1/2"
+          }
+        ]
+      },
+      "solution": {
+        "shortcut": {
+          "estimatedSeconds": 8,
+          "steps": [
+            "Start at 50% = 1/2.",
+            "Halve twice: 25% = 1/4 and 12.5% = 1/8."
+          ]
+        },
+        "traditional": {
+          "estimatedSeconds": 45,
+          "steps": [
+            "12.5/100 = 125/1000 = 1/8.",
+            "25/100 = 1/4.",
+            "50/100 = 1/2."
+          ]
+        }
+      }
+    },
+    {
+      "id": "percent-steps",
+      "topicId": "percent",
+      "subtopicId": "percent-of-a-number",
+      "difficulty": "MEDIUM",
+      "timeLimitSeconds": 30,
+      "prompt": "A 25% discount applies to an ₹800 bag. Find the sale price.",
+      "payload": {
+        "type": "step_builder",
+        "blanks": [
+          {
+            "prompt": "Fraction left",
+            "choice": {
+              "options": [
+                "1/4",
+                "3/4"
+              ],
+              "correctIndex": 1
+            }
+          },
+          {
+            "prompt": "Shortcut",
+            "choice": {
+              "options": [
+                "800 ÷ 4 × 3",
+                "800 ÷ 4"
+              ],
+              "correctIndex": 0
+            }
+          }
+        ]
+      },
+      "solution": {
+        "shortcut": {
+          "estimatedSeconds": 8,
+          "steps": [
+            "Pay 3/4 of the price.",
+            "800 ÷ 4 × 3 = ₹600."
+          ]
+        },
+        "traditional": {
+          "estimatedSeconds": 45,
+          "steps": [
+            "Discount = 800 × 25/100 = ₹200.",
+            "Sale price = 800 − 200 = ₹600."
+          ]
+        }
+      }
+    },
+    {
+      "id": "percent-duel",
+      "topicId": "percent",
+      "subtopicId": "percent-of-a-number",
+      "difficulty": "EASY",
+      "timeLimitSeconds": 10,
+      "prompt": "Choose the larger value or equal.",
+      "payload": {
+        "type": "speed_duel",
+        "left": "18% of 50",
+        "right": "15% of 60",
+        "correct": "EQUAL"
+      },
+      "solution": {
+        "shortcut": {
+          "estimatedSeconds": 8,
+          "steps": [
+            "50% of 18 is 9.",
+            "10% + 5% of 60 gives 6 + 3 = 9. Equal."
+          ]
+        },
+        "traditional": {
+          "estimatedSeconds": 45,
+          "steps": [
+            "18 × 50 ÷ 100 = 9.",
+            "15 × 60 ÷ 100 = 9.",
+            "Both sides equal 9."
+          ]
+        }
+      }
+    }
+  ]
+}

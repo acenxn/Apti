@@ -1,0 +1,529 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "choice": {
+      "type": "object",
+      "required": [
+        "options",
+        "correctIndex"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "correctIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      }
+    },
+    "topic": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "subtopics"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "subtopics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "title": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "step": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "instruction",
+            "tokens",
+            "indices"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "highlight"
+            },
+            "instruction": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "tokens": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1
+            },
+            "indices": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "minItems": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "instruction",
+            "choice"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "tap_choice"
+            },
+            "instruction": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "choice": {
+              "$ref": "#/$defs/choice"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "instruction",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "multiply"
+            },
+            "instruction": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "left": {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            },
+            "right": {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "instruction",
+            "pieces"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "combine"
+            },
+            "instruction": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "pieces": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 2
+            }
+          }
+        }
+      ]
+    },
+    "trick": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "topicId",
+        "subtopicId",
+        "steps",
+        "timedCheckQuestionId"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "topicId": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "subtopicId": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/step"
+          },
+          "minItems": 3,
+          "maxItems": 4
+        },
+        "timedCheckQuestionId": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "solution": {
+      "type": "object",
+      "required": [
+        "shortcut",
+        "traditional"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shortcut": {
+          "type": "object",
+          "required": [
+            "estimatedSeconds",
+            "steps"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "estimatedSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          }
+        },
+        "traditional": {
+          "type": "object",
+          "required": [
+            "estimatedSeconds",
+            "steps"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "estimatedSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "keypad": {
+      "type": "object",
+      "required": [
+        "type",
+        "acceptedAnswers",
+        "maxDigits",
+        "allowDecimal",
+        "allowNegative"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "keypad"
+        },
+        "acceptedAnswers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]*)([.][0-9]+)?$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "maxDigits": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "allowDecimal": {
+          "type": "boolean"
+        },
+        "allowNegative": {
+          "type": "boolean"
+        }
+      }
+    },
+    "match_pair": {
+      "type": "object",
+      "required": [
+        "type",
+        "pairs"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "match_pair"
+        },
+        "pairs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "left",
+              "right"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "left": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "right": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          },
+          "minItems": 2
+        }
+      }
+    },
+    "step_builder": {
+      "type": "object",
+      "required": [
+        "type",
+        "blanks"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "step_builder"
+        },
+        "blanks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "prompt",
+              "choice"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "prompt": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "choice": {
+                "$ref": "#/$defs/choice"
+              }
+            }
+          },
+          "minItems": 2,
+          "maxItems": 3
+        }
+      }
+    },
+    "speed_duel": {
+      "type": "object",
+      "required": [
+        "type",
+        "left",
+        "right",
+        "correct"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "speed_duel"
+        },
+        "left": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "right": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "correct": {
+          "enum": [
+            "LEFT",
+            "RIGHT",
+            "EQUAL"
+          ]
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "topicId",
+        "subtopicId",
+        "difficulty",
+        "timeLimitSeconds",
+        "prompt",
+        "payload",
+        "solution"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "topicId": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "subtopicId": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "difficulty": {
+          "enum": [
+            "EASY",
+            "MEDIUM",
+            "HARD"
+          ]
+        },
+        "timeLimitSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "prompt": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "payload": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/keypad"
+            },
+            {
+              "$ref": "#/$defs/match_pair"
+            },
+            {
+              "$ref": "#/$defs/step_builder"
+            },
+            {
+              "$ref": "#/$defs/speed_duel"
+            }
+          ]
+        },
+        "solution": {
+          "$ref": "#/$defs/solution"
+        }
+      }
+    }
+  },
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "contentVersion",
+    "topics",
+    "tricks",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "contentVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/topic"
+      },
+      "minItems": 1
+    },
+    "tricks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/trick"
+      },
+      "minItems": 0
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/question"
+      },
+      "minItems": 1
+    }
+  }
+}
