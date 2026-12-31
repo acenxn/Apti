@@ -3,7 +3,8 @@ package com.acenxn.apti.ui.components
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.animation.core.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.acenxn.apti.domain.model.TopicStats
@@ -24,8 +25,14 @@ fun StatsPanel(stats: List<TopicStats>, focus: String? = null) {
                 Metric("Avg. time", average({ it.averageSeconds }, "%.1f s"))
                 Metric("Answered", count.toString())
             }
+            if (count > 0) {
+                val accuracy = stats.sumOf { it.accuracyPercent * it.attempts }.toFloat() / (count * 100f)
+                val fill = remember { Animatable(0f) }
+                LaunchedEffect(accuracy) { fill.animateTo(accuracy, tween(600)) }
+                LinearProgressIndicator(progress = { fill.value }, Modifier.fillMaxWidth().height(8.dp))
+            }
             if (count == 0L || focus != null) {
-                HorizontalDivider()
+                if (count == 0L) HorizontalDivider()
                 Text(if (count == 0L) "Practice to see your accuracy and speed."
                     else "Slowest topic · $focus", style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant)

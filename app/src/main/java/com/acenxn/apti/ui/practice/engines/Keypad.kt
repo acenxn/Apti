@@ -1,7 +1,7 @@
 package com.acenxn.apti.ui.practice.engines
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
+import com.acenxn.apti.ui.components.PlayTile
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -14,10 +14,13 @@ import androidx.compose.ui.unit.dp
 import com.acenxn.apti.domain.model.KeypadQuestion
 
 @Composable
-fun KeypadSprint(config: KeypadQuestion, submitWrong: (() -> Unit)? = null, onSolved: () -> Unit) {
+fun KeypadSprint(config: KeypadQuestion, submitWrong: (() -> Unit)? = null,
+                 checkPrefix: Boolean = true, onSolved: () -> Unit) {
     var input by rememberSaveable { mutableStateOf("") }
     val feedback = LocalHapticFeedback.current
-    val invalid = submitWrong == null && config.acceptedAnswers.none { it.startsWith(input) }
+    val invalid = submitWrong == null && config.acceptedAnswers.none {
+        it.startsWith(input) || (!checkPrefix && input.length < it.length)
+    }
     val rows = listOf(listOf("1","2","3"), listOf("4","5","6"), listOf("7","8","9"),
         listOf(if (config.allowDecimal) "." else "C", "0", "⌫"))
     fun press(key: String) {
@@ -41,7 +44,7 @@ fun KeypadSprint(config: KeypadQuestion, submitWrong: (() -> Unit)? = null, onSo
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { key ->
                     val action = when (key) { "C" -> "Clear"; "⌫" -> "Delete digit"; else -> null }
-                    Surface(onClick = { press(key) }, shape = RoundedCornerShape(18.dp),
+                    PlayTile(onClick = { press(key) }, keypad = true,
                         color = if (action == null) MaterialTheme.colorScheme.surfaceContainer
                             else MaterialTheme.colorScheme.primaryContainer,
                         modifier = Modifier.weight(1f).heightIn(min = 58.dp).semantics {

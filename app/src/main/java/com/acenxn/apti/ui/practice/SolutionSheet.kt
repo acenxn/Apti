@@ -1,6 +1,7 @@
 package com.acenxn.apti.ui.practice
 
 import androidx.compose.animation.*
+import com.acenxn.apti.ui.components.Burst
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Alignment
@@ -18,7 +19,8 @@ import com.acenxn.apti.domain.model.*
 import androidx.compose.ui.platform.LocalLocale
 
 @Composable
-internal fun SolutionSheet(q: Question, outcome: Outcome, elapsed: Long, retry: (() -> Unit)?, done: () -> Unit, next: (() -> Unit)? = null) {
+internal fun SolutionSheet(q: Question, outcome: Outcome, elapsed: Long, retry: (() -> Unit)?, done: () -> Unit, next: (() -> Unit)? = null,
+                           pattern: WordPattern? = null) {
     Dialog(onDismissRequest = done, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         var visible by remember { mutableStateOf(false) }
         LaunchedEffect(Unit) { visible = true }
@@ -28,7 +30,7 @@ internal fun SolutionSheet(q: Question, outcome: Outcome, elapsed: Long, retry: 
                 Surface(Modifier.widthIn(max = 720.dp).fillMaxWidth().wrapContentHeight(),
                     shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
                     color = MaterialTheme.colorScheme.surfaceContainer) {
-                    SolutionContent(q, outcome, elapsed, retry, done, next)
+                    SolutionContent(q, outcome, elapsed, retry, done, next, pattern)
                 }
             }
         }
@@ -36,7 +38,8 @@ internal fun SolutionSheet(q: Question, outcome: Outcome, elapsed: Long, retry: 
 }
 
 @Composable
-private fun SolutionContent(q: Question, outcome: Outcome, elapsed: Long, retry: (() -> Unit)?, done: () -> Unit, next: (() -> Unit)? = null) {
+private fun SolutionContent(q: Question, outcome: Outcome, elapsed: Long, retry: (() -> Unit)?, done: () -> Unit, next: (() -> Unit)? = null,
+                           pattern: WordPattern? = null) {
     var shortcut by rememberSaveable { mutableStateOf(true) }
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
         .padding(22.dp),
@@ -46,9 +49,21 @@ private fun SolutionContent(q: Question, outcome: Outcome, elapsed: Long, retry:
             Outcome.INCORRECT -> "Review the answer"
             Outcome.TIMEOUT -> "Time’s up"
         }
-        Text(title, style = MaterialTheme.typography.headlineSmall)
+        Box {
+            Text(title, style = MaterialTheme.typography.headlineSmall)
+            if (outcome == Outcome.CORRECT) Burst(Modifier.matchParentSize())
+        }
         Text(String.format(LocalLocale.current.platformLocale, "Your time · %.1f s", elapsed / 1000.0),
             color = MaterialTheme.colorScheme.onSurfaceVariant)
+        pattern?.let {
+            Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.primaryContainer) {
+                Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(it.title, style = MaterialTheme.typography.titleMedium)
+                    Text(it.clue, style = MaterialTheme.typography.bodyMedium)
+                    Text(it.formula, style = MaterialTheme.typography.titleSmall)
+                }
+            }
+        }
         Text("Answer · ${q.answer()}", style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(true, false).forEach { fast ->

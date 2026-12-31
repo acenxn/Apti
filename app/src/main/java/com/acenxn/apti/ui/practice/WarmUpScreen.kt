@@ -66,7 +66,10 @@ private fun Summary(round: SessionResult, back: () -> Unit) {
             SessionStatus.EXPIRED -> "Time’s up"
             else -> "Warm-up ended"
         })
-        Text("$correct / 10 correct", style = MaterialTheme.typography.headlineLarge)
+        Box {
+            Text("$correct / 10 correct", style = MaterialTheme.typography.headlineLarge)
+            if (correct > 0) Burst(Modifier.matchParentSize())
+        }
         Text("${round.answers.sumOf { it.elapsedMs } / 1000}s elapsed · Tap a question to review")
         round.answers.forEachIndexed { i, answer ->
             Surface(onClick = { review = i }, color = MaterialTheme.colorScheme.surfaceContainer,

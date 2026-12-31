@@ -3,6 +3,10 @@ package com.acenxn.apti.ui.learn
 import androidx.compose.animation.*
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
+import com.acenxn.apti.ui.home.MathCards
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -25,8 +29,16 @@ fun TrickScreen(trick: Trick, progress: LessonProgress?, advanceStep: (Int) -> U
         LinearProgressIndicator(progress = { (index + 1f) / count },
             modifier = Modifier.fillMaxWidth().height(8.dp))
     }) {
-        Prompt(trick.title)
-        AnimatedContent(index) { position ->
+        Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(violetSky)) {
+            Sky(Modifier.matchParentSize())
+            Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(trick.title, Modifier.weight(1f), color = Color.White, style = MaterialTheme.typography.headlineSmall)
+                MathCards(if (trick.topicId == "percent") "%" else "x²", Modifier.size(104.dp))
+            }
+        }
+        AnimatedContent(index, transitionSpec = {
+            (slideInHorizontally { it / 5 } + fadeIn()) togetherWith fadeOut()
+        }) { position ->
             val step = trick.steps[position]
             var wrong by rememberSaveable { mutableStateOf(false) }
             fun advance(correct: Boolean) {
@@ -45,11 +57,14 @@ fun TrickScreen(trick: Trick, progress: LessonProgress?, advanceStep: (Int) -> U
                 Text(step.instruction, style = MaterialTheme.typography.titleLarge)
                 if (wrong) Text("Not quite. Try again.", color = MaterialTheme.colorScheme.error)
                 when (step) {
-                    is TrickStep.Highlight -> Row(verticalAlignment = Alignment.CenterVertically) {
+                    is TrickStep.Highlight -> Row(
+                        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(28.dp))
+                            .padding(vertical = 26.dp),
+                        horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         step.tokens.forEachIndexed { i, token ->
                             if (i in step.indices) Button(onClick = { advance(true) }) {
-                                Text(token, style = MaterialTheme.typography.headlineSmall)
-                            } else Text(token, Modifier.padding(6.dp), style = MaterialTheme.typography.titleLarge)
+                                Text(token, style = MaterialTheme.typography.headlineLarge)
+                            } else Text(token, Modifier.padding(6.dp), style = MaterialTheme.typography.headlineLarge)
                         }
                     }
                     is TrickStep.TapChoice -> ChoiceButtons(step.choice, ::advance)

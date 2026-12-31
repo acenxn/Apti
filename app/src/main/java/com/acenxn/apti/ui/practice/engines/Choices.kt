@@ -1,6 +1,9 @@
 package com.acenxn.apti.ui.practice.engines
 
 import androidx.compose.animation.*
+import androidx.compose.animation.core.*
+import androidx.compose.ui.graphics.graphicsLayer
+import com.acenxn.apti.ui.components.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -82,14 +85,15 @@ fun MatchPairs(question: MatchPairQuestion, onStep: (Boolean, Boolean) -> Unit) 
 private fun RowScope.PairTile(text: String, matched: Boolean, picked: Boolean, onClick: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val tint by animateColorAsState(when {
-        matched -> colors.primaryContainer
+        matched -> ice
         picked -> colors.primary
         else -> colors.surfaceContainer
     })
+    val zoom = animateFloatAsState(if (picked) 1.06f else if (matched) .94f else 1f, spring(.5f, 480f))
     Surface(onClick = onClick, enabled = !matched, color = tint,
-        contentColor = if (picked) colors.onPrimary else colors.onSurface,
+        contentColor = if (picked) colors.onPrimary else if (matched) night else colors.onSurface,
         shape = RoundedCornerShape(18.dp),
-        modifier = Modifier.weight(1f).heightIn(min = 76.dp).semantics { selected = picked }) {
+        modifier = Modifier.weight(1f).heightIn(min = 76.dp).graphicsLayer { scaleX = zoom.value; scaleY = scaleX }.semantics { selected = picked }) {
         Box(contentAlignment = Alignment.Center) {
             AnimatedContent(matched) { done ->
                 Text(if (done) "✓  $text" else text, textAlign = TextAlign.Center,

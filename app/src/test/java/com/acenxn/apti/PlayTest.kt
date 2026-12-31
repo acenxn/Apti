@@ -17,11 +17,20 @@ import java.time.Duration
 class PlayTest {
     @get:Rule val ui = createAndroidComposeRule<MainActivity>()
 
+    @org.junit.Before fun onboard() {
+        waitForText("Build my path")
+        tap("Build my path")
+    }
+
     private fun tap(label: String) {
         ui.onNodeWithText(label).performClick()
     }
 
     private fun topic(label: String) {
+        if (label != "Start warm-up") {
+            tap("Learn")
+            ui.onNode(hasScrollAction()).performScrollToNode(hasText(label))
+        }
         ui.waitUntil(10000) { ui.onAllNodesWithText(label).fetchSemanticsNodes().isNotEmpty() }
         tap(label)
     }
@@ -168,9 +177,10 @@ class PlayTest {
         tap("Done")
         ui.onNodeWithText("Back to dashboard").performScrollTo().performClick()
         waitForText("1-day streak")
-        waitForText("80%")
-        ui.onNodeWithText("10").assertIsDisplayed()
         ui.onNodeWithText("Play again").assertIsDisplayed()
+        tap("Progress")
+        waitForText("80%")
+        ui.onAllNodesWithText("10")[0].assertIsDisplayed()
     }
 
     @Test fun expiredDrillHasNoCredit() {
@@ -180,6 +190,7 @@ class PlayTest {
         ui.mainClock.advanceTimeBy(200)
         ui.onNodeWithText("Time’s up").assertIsDisplayed()
         tap("Back to dashboard")
+        tap("Progress")
         waitForText("1")
         ui.onNodeWithText("0-day streak").assertIsDisplayed()
     }

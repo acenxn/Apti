@@ -24,10 +24,10 @@ class RoomProgress(private val db: AptiDatabase) : ProgressRepository {
             user?.longestStreak ?: 0)
     }
 
-    override suspend fun advance(trick: Trick, steps: Int) = db.withTransaction {
-        val previous = db.tricks().get(trick.id)
+    override suspend fun advance(id: String, steps: Int, completed: Boolean) = db.withTransaction {
+        val previous = db.tricks().get(id)
         if (steps > (previous?.completedSteps ?: 0)) {
-            db.tricks().save(TrickProgressEntity(trick.id, steps, false, null, System.currentTimeMillis()))
+            db.tricks().save(TrickProgressEntity(id, steps, completed, null, System.currentTimeMillis()))
         }
     }
 
@@ -48,6 +48,11 @@ class RoomProgress(private val db: AptiDatabase) : ProgressRepository {
                 q.id, q.topicId, q.engine, answer.outcome, answer.elapsedMs, time))
         }
         if (result.status != SessionStatus.ACTIVE) db.finish(result.id, time, result.status)
+        result.checkedLesson?.let { lesson ->
+            if (result.answers.single().outcome == Outcome.CORRECT) {
+                advance(lesson.id, lesson.completionStep, true)
+            }
+        }
         result.trick?.let { trick ->
             db.tricks().save(TrickProgressEntity(trick.id, trick.steps.size, true,
                 result.answers.single().outcome, time))

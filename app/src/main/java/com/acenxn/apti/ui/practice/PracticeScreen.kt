@@ -32,15 +32,15 @@ fun GeneratedPractice(skill: String, save: (Answer) -> Unit, back: () -> Unit) {
 
 @Composable
 fun PracticeScreen(question: Question, check: Boolean, save: (Answer) -> Unit,
-                   next: (() -> Unit)? = null, back: () -> Unit) {
+                   next: (() -> Unit)? = null, pattern: WordPattern? = null, back: () -> Unit) {
     var attempt by rememberSaveable { mutableIntStateOf(0) }
     key(question.id, attempt) {
-        Round(question, check, save, next, retry = { attempt++ }, back = back)
+        Round(question, check, save, next, pattern, retry = { attempt++ }, back = back)
     }
 }
 
 @Composable
-private fun Round(q: Question, check: Boolean, save: (Answer) -> Unit, next: (() -> Unit)?, retry: () -> Unit, back: () -> Unit) {
+private fun Round(q: Question, check: Boolean, save: (Answer) -> Unit, next: (() -> Unit)?, pattern: WordPattern?, retry: () -> Unit, back: () -> Unit) {
     val limit = q.timeLimitSeconds * 1000L
     val start = rememberSaveable { SystemClock.elapsedRealtime() }
     var outcome by rememberSaveable { mutableStateOf<Outcome?>(null) }
@@ -73,14 +73,14 @@ private fun Round(q: Question, check: Boolean, save: (Answer) -> Unit, next: (()
         if (hint) Text("Not quite. Try again.", color = MaterialTheme.colorScheme.error,
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         when (val p = q.payload) {
-            is KeypadQuestion -> KeypadSprint(p) { respond(true, true) }
+            is KeypadQuestion -> KeypadSprint(p, checkPrefix = pattern == null) { respond(true, true) }
             is MatchPairQuestion -> MatchPairs(p, ::respond)
             is StepBuilderQuestion -> StepBuilder(p, ::respond)
             is SpeedDuelQuestion -> SpeedDuel(p) { respond(it == p.correct, true) }
         }
         if (outcome == null) TextButton(onClick = { respond(false, true) }) { Text("Show solution") }
     }
-    outcome?.let { SolutionSheet(q, it, elapsed, retry, back, next) }
+    outcome?.let { SolutionSheet(q, it, elapsed, retry, back, next, pattern) }
 }
 
 @Composable

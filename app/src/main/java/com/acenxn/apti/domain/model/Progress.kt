@@ -24,11 +24,17 @@ data class LessonProgress(val steps: Int, val check: Outcome?)
 
 data class Answer(val question: Question, val outcome: Outcome, val elapsedMs: Long)
 
+interface CheckedLesson {
+    val id: String
+    val completionStep: Int
+}
+
 data class SessionResult(
     val id: String,
     val mode: Mode,
     val startMs: Long,
     val answers: List<Answer>,
     val status: SessionStatus,
-    val trick: Trick? = null
+    val trick: Trick? = null,
+    val checkedLesson: CheckedLesson? = null
 )

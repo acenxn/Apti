@@ -17,6 +17,7 @@ import com.acenxn.apti.ui.components.*
 
 @Composable
 fun TopicScreen(topic: Topic, bank: ContentBank, stats: TopicStats?,
+                advanced: () -> Unit, percentages: () -> Unit,
                 lessons: Map<String, LessonProgress>, generate: (String) -> Unit,
                 learn: (String) -> Unit, play: (String) -> Unit, back: () -> Unit) {
     Column {
@@ -37,6 +38,12 @@ fun TopicScreen(topic: Topic, bank: ContentBank, stats: TopicStats?,
                 }
             }
             item { StatsPanel(listOfNotNull(stats)) }
+            if (topic.id == "percent") item {
+                OutlinedButton(percentages, Modifier.fillMaxWidth()) { Text("Percentage mastery") }
+            }
+            if (topic.id == "speed") item {
+                OutlinedButton(advanced, Modifier.fillMaxWidth()) { Text("Advanced speed math") }
+            }
             item { Text("Syllabus", style = MaterialTheme.typography.titleLarge) }
             items(topic.subtopics, key = { it.id }) { sub ->
                 SubtopicCard(sub, bank.tricks.filter { it.subtopicId == sub.id },

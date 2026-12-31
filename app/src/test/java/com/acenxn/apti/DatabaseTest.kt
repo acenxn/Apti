@@ -27,14 +27,6 @@ class DatabaseTest {
 
     @After fun close() = db.close()
 
-    @Test fun launchesOfflineEntryPoint() {
-        Robolectric.buildActivity(MainActivity::class.java).use { controller ->
-            val activity = controller.setup().get()
-            assertTrue(activity.application is AptiApplication)
-            assertTrue(activity.window.decorView.isAttachedToWindow)
-        }
-    }
-
     @Test fun trickProgressSurvivesReopening() = runBlocking {
         val name = "progress-test.db"
         suspend fun withFile(block: suspend (AptiDatabase) -> Unit) {

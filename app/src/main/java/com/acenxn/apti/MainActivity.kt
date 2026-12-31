@@ -16,7 +16,10 @@ class MainActivity : ComponentActivity() {
         val container = (application as AptiApplication).container
         setContent {
             AptiTheme {
-                AptiApp(viewModel { AptiViewModel(container.content, container.progress) })
+                AptiApp(viewModel {
+                    AptiViewModel(container.content, container.progress,
+                        application.getSharedPreferences("learning", MODE_PRIVATE))
+                })
             }
         }
     }

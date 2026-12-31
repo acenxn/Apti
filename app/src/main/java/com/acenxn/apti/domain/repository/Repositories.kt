@@ -10,5 +10,6 @@ fun interface ContentRepository {
 interface ProgressRepository {
     val dashboard: Flow<DashboardProgress>
     suspend fun save(result: SessionResult)
-    suspend fun advance(trick: Trick, steps: Int)
+    suspend fun advance(id: String, steps: Int, completed: Boolean = false)
+    suspend fun advance(trick: Trick, steps: Int) = advance(trick.id, steps)
 }

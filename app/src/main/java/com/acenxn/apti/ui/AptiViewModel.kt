@@ -1,5 +1,7 @@
 package com.acenxn.apti.ui
 
+import androidx.core.content.edit
+import android.content.SharedPreferences
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.acenxn.apti.domain.model.*
@@ -11,8 +13,38 @@ import java.util.UUID
 
 class AptiViewModel(
     private val content: ContentRepository,
-    private val progress: ProgressRepository
+    private val progress: ProgressRepository,
+    private val preferences: SharedPreferences
 ) : ViewModel() {
+    private val best = MutableStateFlow(preferences.getInt("dashBest", 0))
+    val dashBest = best.asStateFlow()
+
+    fun saveBest(points: Int) {
+        if (points <= best.value) return
+        best.value = points
+        preferences.edit { putInt("dashBest", points) }
+    }
+
+    private val selected = MutableStateFlow(Focus.entries.find { it.name == preferences.getString("focus", null) })
+    val focus = selected.asStateFlow()
+
+    fun choose(value: Focus) {
+        preferences.edit { putString("focus", value.name) }
+        selected.value = value
+    }
+
+    fun advance(lesson: CheckedLesson, steps: Int) {
+        writes.trySend { progress.advance(lesson.id, steps, false) }
+    }
+
+    fun advance(technique: Technique, steps: Int) {
+        writes.trySend { progress.advance(technique.id, steps, steps == Technique.STAGES) }
+    }
+
+    fun advance(starter: Starter, steps: Int) {
+        writes.trySend { progress.advance(starter.id, steps, steps == starter.steps.size) }
+    }
+
     val dashboard = progress.dashboard.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), DashboardProgress())
     private val loading = MutableStateFlow<Result<ContentBank>?>(null)
     val bank = loading.asStateFlow()
@@ -59,11 +91,11 @@ class AptiViewModel(
     fun advance(trick: Trick, steps: Int) { writes.trySend { progress.advance(trick, steps) } }
     fun save(result: SessionResult) { writes.trySend { progress.save(result) } }
 
-    fun answered(answer: Answer, trick: Trick?) {
+    fun answered(answer: Answer, trick: Trick?, checkedLesson: CheckedLesson? = null) {
         save(SessionResult(UUID.randomUUID().toString(),
-            if (trick == null) Mode.PRACTICE else Mode.CHECK,
+            if (trick == null && checkedLesson == null) Mode.PRACTICE else Mode.CHECK,
             System.currentTimeMillis() - answer.elapsedMs, listOf(answer),
             if (answer.outcome == Outcome.TIMEOUT) SessionStatus.EXPIRED else SessionStatus.COMPLETED,
-            trick))
+            trick, checkedLesson))
     }
 }
