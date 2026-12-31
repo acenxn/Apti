@@ -18,6 +18,7 @@ import androidx.lifecycle.createSavedStateHandle
 import com.acenxn.apti.ui.practice.WarmUpScreen
 import com.acenxn.apti.ui.practice.WarmUpViewModel
 import com.acenxn.apti.ui.home.HomeScreen
+import com.acenxn.apti.ui.visual.VisualScreen
 import com.acenxn.apti.ui.home.Welcome
 import com.acenxn.apti.ui.learn.StarterScreen
 import com.acenxn.apti.ui.learn.FoundationScreen
@@ -35,6 +36,7 @@ import kotlinx.serialization.Serializable
 @Serializable internal data class Practice(val id: String)
 @Serializable internal object WarmUp
 @Serializable internal data class Generated(val skill: String)
+@Serializable internal object Visuals
 @Serializable internal object Home
 @Serializable internal data class Challenge(val exam: Boolean)
 @Serializable internal object Advanced
@@ -83,6 +85,7 @@ private fun AptiGraph(bank: ContentBank, progress: DashboardProgress, model: Apt
             val selected = focus
             if (selected == null) Welcome(null, model::choose)
             else HomeScreen(bank, progress, selected, change = model::choose,
+                visuals = { nav.navigate(Visuals) { launchSingleTop = true } },
                 best = best, challenge = { nav.navigate(Challenge(it)) { launchSingleTop = true } },
                 arcade = { nav.navigate(Practice(it)) { launchSingleTop = true } },
                 openCourses = { nav.navigate(Foundation()) { launchSingleTop = true } },
@@ -92,6 +95,9 @@ private fun AptiGraph(bank: ContentBank, progress: DashboardProgress, model: Apt
                 openTopic = { nav.navigate(Detail(it)) { launchSingleTop = true } },
                 openLesson = { nav.navigate(Lesson(it.id)) { launchSingleTop = true } },
                 generate = { nav.navigate(Generated(it)) { launchSingleTop = true } })
+        }
+        composable<Visuals> {
+            VisualScreen(progress.lessons, model::advance) { nav.popBackStack() }
         }
         composable<Challenge> { entry ->
             val exam = entry.toRoute<Challenge>().exam

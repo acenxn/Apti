@@ -20,10 +20,11 @@ import androidx.compose.ui.unit.dp
 import com.acenxn.apti.R
 import com.acenxn.apti.domain.model.*
 import com.acenxn.apti.ui.components.*
+import com.acenxn.apti.ui.visual.VisualEntry
 
 @Composable
 fun HomeScreen(bank: ContentBank, progress: DashboardProgress, focus: Focus,
-               best: Int, challenge: (Boolean) -> Unit, arcade: (String) -> Unit,
+               visuals: () -> Unit, best: Int, challenge: (Boolean) -> Unit, arcade: (String) -> Unit,
                change: (Focus) -> Unit, start: () -> Unit, openTopic: (String) -> Unit,
                openCourses: () -> Unit, openAdvanced: () -> Unit, percentages: () -> Unit,
                openLesson: (PathItem) -> Unit, generate: (String) -> Unit) {
@@ -120,6 +121,9 @@ fun HomeScreen(bank: ContentBank, progress: DashboardProgress, focus: Focus,
                             }
                         }
                     }
+                    if (page == Tab.Home || page == Tab.Learn) {
+                        item { VisualEntry(progress.lessons, visuals) }
+                    }
                     if (page == Tab.Home || page == Tab.Train) {
                         item { WarmUp(progress.completedToday, start) { rules = true } }
                         item { Heading(if (page == Tab.Home) "Quick play" else "Challenges") }
@@ -171,7 +175,7 @@ fun HomeScreen(bank: ContentBank, progress: DashboardProgress, focus: Focus,
                     }
                     if (page == Tab.Home) item { aptitude() }
                     if (page == Tab.Learn || page == Tab.Train) {
-                        item { Heading(if (page == Tab.Learn) "All topics" else "Practice by topic") }
+                        item { Heading(if (page == Tab.Learn) "Guided courses" else "Practice by topic") }
                         items(bank.topics) { topic ->
                             val patterns = Subject.forTopic(topic.id)?.patterns
                             val n = bank.practice.count { it.topicId == topic.id }
@@ -202,6 +206,7 @@ fun HomeScreen(bank: ContentBank, progress: DashboardProgress, focus: Focus,
                             Button(onClick = { tab = Tab.Train }) { Text("Explore practice") }
                         }
                         item { Heading("Course progress") }
+                        item { VisualEntry(progress.lessons, visuals) }
                         item { courses() }
                         item { advanced() }
                         item { mastery() }

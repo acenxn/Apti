@@ -6,7 +6,7 @@ The choice orders the same seven lessons and is saved on the device. Use **Chang
 focus** to reorder your path without losing progress.
 
 - **Home** recommends a lesson and offers a daily warm-up and two games.
-- **Learn** lists every lesson and all seven syllabus topics. Five untimed starters
+- **Learn** lists visual games and seven in-depth courses. Five untimed starters
   teach addition, subtraction, multiplication, division and reverse percentages.
   Wrong answers reveal hints. Reopen a lesson to continue from its saved step.
 - **Train** offers timed drills, generated problems and interactive practice.
@@ -16,7 +16,34 @@ focus** to reorder your path without losing progress.
 
 The dashboard reads existing Room records. Empty metrics use a dash until attempts
 exist. The app saves lesson steps, timed checks, practice attempts and streaks locally.
-All seven syllabus topics include interactive lessons and practice.
+
+## Visual shortcuts
+
+Tap **Visual shortcuts** on Home or Learn. Each game shows two moves. Tap
+**Replay** to repeat the animation, then **Your turn** to try different
+numbers. A wrong tap replays the relevant move. Both answers must be correct
+to complete the game. Untimed rounds save progress in Room independently of
+streaks and timed statistics.
+
+- **Speed math** includes four shortcuts each for addition, subtraction,
+  multiplication and division. In Bridge to ten, two dots slide from the six
+  to the eight. The board now shows ten and four, making fourteen.
+- **Aptitude** includes 42 games across the 35 topic headings in the
+  [IndiaBIX arithmetic aptitude index](https://www.indiabix.com/aptitude/questions-and-answers/).
+  The questions, diagrams and animations are original. Each game cycles
+  through five examples. Paired headings such as permutation and combination
+  have separate games. Seven courses also offer deeper drills and timed checks.
+
+| Collection | Visual examples |
+| --- | --- |
+| Numbers & powers | Shared units, decimal shifts, powers and roots |
+| Ratios & mixtures | Quarter bars, age differences, cross-mixing |
+| Motion & work | Train crossings, races, filling tanks |
+| Money | Simple and compound growth, profit and loss |
+| Space & time | Cube layers, clock hands, whole weeks |
+| Counting & patterns | Pair grids, probability, sequences |
+
+[Visual menu](docs/screenshots/visual-menu.png) · [Bridge to ten](docs/screenshots/visual-add.png) · [Train challenge](docs/screenshots/visual-train.png)
 
 ## Mental math
 

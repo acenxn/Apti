@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.acenxn.apti.domain.model.*
 import com.acenxn.apti.ui.components.PlayLayout
+import com.acenxn.apti.ui.visual.MotionBoard
 import com.acenxn.apti.ui.home.*
 import com.acenxn.apti.ui.practice.engines.KeypadSprint
 import kotlin.random.Random
@@ -108,15 +109,14 @@ private fun Workshop(t: Technique, saved: Int, back: () -> Unit, advance: (Int) 
                     Text(if (correct) problem.equation else problem.expression,
                         color = Color.White, style = MaterialTheme.typography.headlineLarge, textAlign = TextAlign.Center)
                 }
-                if (demo && (t == Technique.TEN || t == Technique.HUNDRED)) {
-                    TenFrame(revealed, problem.a)
+                if (demo) {
+                    MotionBoard(t.visualRound(example), if (revealed) 1 else 0, 0,
+                        Modifier.widthIn(max=330.dp).fillMaxWidth())
                 }
             }
 
-            if (demo || solved || hint) {
-                Text(if (demo) t.rule else if (solved) "Correct! Here’s the shortcut." else "Hint",
-                    style = MaterialTheme.typography.titleMedium)
-                Text(t.explain(example), Modifier.fillMaxWidth())
+            if (solved || hint) {
+                Text(if (solved) "✓" else "Hint", style = MaterialTheme.typography.titleMedium)
             }
             AnimatedVisibility(demo || revealed || solved || hint) {
                 Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp),
@@ -154,7 +154,7 @@ private fun Workshop(t: Technique, saved: Int, back: () -> Unit, advance: (Int) 
                     do { seed = Random.nextLong() } while (t.examples(seed)[stage].problem == problem)
                 }) { Text("More practice") }
             } else if (guided && !revealed) {
-                Text(t.guide, style = MaterialTheme.typography.titleMedium)
+                Text(first.expression + " = ?", style = MaterialTheme.typography.titleMedium)
                 val choices = remember(first) {
                     val value = first.value
                     listOf(if (value > 1) value - 1 else 3, value, value + 1).shuffled(Random(problem.a))

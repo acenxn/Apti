@@ -33,6 +33,10 @@ class AptiViewModel(
         selected.value = value
     }
 
+    fun advance(lesson: VisualLesson, steps: Int) {
+        writes.trySend { progress.advance(lesson.id, steps, steps == 2) }
+    }
+
     fun advance(lesson: CheckedLesson, steps: Int) {
         writes.trySend { progress.advance(lesson.id, steps, false) }
     }

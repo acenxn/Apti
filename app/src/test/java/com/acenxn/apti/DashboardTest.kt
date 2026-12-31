@@ -17,6 +17,46 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [35], qualifiers = "w390dp-h844dp-mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class DashboardTest {
+    @Test fun visualAdditionPlaysRetriesAndPersists() {
+        onboard()
+        tap("Visual shortcuts")
+        tap("Addition")
+        tap("Bridge to ten")
+        tap("Next move  →")
+        tap("Your turn  →")
+        val lesson = VisualLibrary.speed.first()
+        val question = lesson.round(1)
+        val wrong = question.first.options(lesson.id.hashCode()+7).first { it!=question.first.value }
+        tap(wrong.toString())
+        ui.onNodeWithText("Next move  →").assertDoesNotExist()
+        tap("↻  Replay")
+        tap(question.first.value.toString())
+        tap("Next move  →")
+        tap(question.last.value.toString())
+        tap("Done")
+        val db = (ui.activity.application as AptiApplication).container.database
+        ui.waitUntil(10000) { runBlocking { db.tricks().get(lesson.id)?.completedSteps == 2 } }
+        check(runBlocking { db.attempts().slowestFirst().first().isEmpty() })
+    }
+
+    @Test @Config(qualifiers = "w320dp-h640dp-night-mdpi")
+    fun visualAptitudeWorksOnCompactScreens() {
+        onboard()
+        tap("Visual shortcuts")
+        tap("Aptitude")
+        ui.onNode(hasScrollAction()).performScrollToNode(hasText("Motion & work"))
+        tap("Motion & work")
+        tap("Problems on Trains")
+        fun choose(label: String) = ui.onNodeWithText(label).performScrollTo().performClick()
+        choose("Next move  →")
+        choose("Your turn  →")
+        choose("90 m")
+        choose("Next move  →")
+        choose("9 s")
+        choose("Play again")
+        ui.onNodeWithText("80 m + 40 m   •   10 m/s").assertExists()
+    }
+
     @Test fun launchesOfflineEntryPoint() {
         awaitText("Build my path")
         ui.runOnIdle {
@@ -260,7 +300,7 @@ class DashboardTest {
     @Test fun mentalMathResumesAndKeepsPracticeUntimed() {
         val problems = Technique.TEN.examples()
         onboard()
-        awaitText("Mental math")
+        ui.onNode(hasScrollAction()).performScrollToNode(hasText("Mental math"))
         tap("Mental math")
         ui.waitForIdle()
         tap("Addition")
